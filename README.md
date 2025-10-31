@@ -45,7 +45,7 @@ UML documentation (Use Case, Component, Sequence diagrams) is included in the pr
 
 Clone the repository:
 ```bash
-git clone https://github.com/<your-github-username>/medicare.git
+git clone https://github.com/Shahrukh-Nasir/Medicare
 cd medicare
 ```
 Install dependencies:
