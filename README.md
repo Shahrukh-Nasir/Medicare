@@ -23,13 +23,6 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
-## Descriptions
-
-To learn more about the Medicare, take a look at the following resources:
-
-- [Project Requrieemnt](https://docs.google.com/document/d/1EkVCGkZEgFTMxQ55yoUJ-c5VGBALlDFFuPrbtzaijNg/edit) - know more about the project requirements.
-- [Github working policy](https://docs.google.com/document/d/1xzQKDDQD91LphiGHFylG1QZ6AlHzibFdkbVqqVERk-4/edit) - know more about how to branches, push, pull or merge the code.
-
 
 ## Backend (Prisma + PostgreSQL + NextAuth)
 
