@@ -1,44 +1,111 @@
-## To start the project:
+# Medicare – Conflict-Free Medical Appointment Scheduling System
 
-To install the project in your machine please follow these are steps:
+Medicare is a web-based scheduling platform that enables patients to search doctors, view real-time availability, and book medical appointments securely. The system ensures that no overlapping bookings occur for the same doctor, even under concurrent requests. Doctors can manage their availability with authenticated access, while patient interactions remain intuitive and protected.
 
-First, run the development server:
+---
 
+## 🚀 Key Features
+
+- Search doctors by name, specialization, or location  
+- View detailed doctor information and availability  
+- Request appointments with validation and conflict checks  
+- Role-based access control (patients vs. doctors)  
+- Secure authentication with session-based login  
+- Fully responsive UI for desktop and mobile  
+- Backend logic ensures temporal correctness using transactions  
+- Database constraints prevent duplicate or overlapping entries  
+
+---
+
+## 🏛️ System Architecture
+
+The platform is built using a modern and scalable full-stack architecture:
+
+| Layer | Technology |
+|------|------------|
+| Frontend | Next.js (App Router), React, Tailwind CSS |
+| Backend | Next.js API Routes |
+| Authentication | NextAuth |
+| Database | PostgreSQL |
+| ORM | Prisma ORM |
+| Deployment | Vercel (recommended) |
+
+UML documentation (Use Case, Component, Sequence diagrams) is included in the project docs to demonstrate architectural structure and system interaction flows.
+
+---
+
+## ⚙️ Installation Guide
+
+### ✅ Requirements
+- Node.js 18 or newer
+- PostgreSQL database instance
+- npm or yarn installed locally
+
+### 📥 Step-by-Step Setup
+
+Clone the repository:
 ```bash
-# Frist, Clone the project
-git clone https://github.com/rahat2020/Medicare.git
-# Second, install the packages
-npm install
-#or
-yarn install
-# Third, to run the development server
-npm run dev
-# or
-yarn dev
+git clone https://github.com/<your-github-username>/medicare.git
+cd medicare
 ```
+Install dependencies:
+```bash
+npm install
+```
+Configure environment variables by creating .env:
+```bash
+DATABASE_URL="postgresql://user:password@localhost:5432/medicare"
+NEXTAUTH_SECRET="your_secret_key"
+NEXTAUTH_URL="http://localhost:3000"
+```
+Apply database schema:
+```bash
+npx prisma migrate dev
+```
+Run the development server:
+```bash
+npm run dev
+```
+The app will be available at:
+👉 http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🧪 Testing & Evaluation
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+The platform has been tested for:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Conflict detection during concurrent booking attempts
 
+Authentication and authorization rule enforcement
 
-## Backend (Prisma + PostgreSQL + NextAuth)
+Validation for appointment interval correctness
 
-1. Copy `.env.example` to `.env` and adjust values.
-2. Start Postgres locally (or use a hosted option) and set `DATABASE_URL`.
-3. Install deps and generate client:
-   ```bash
-   npm install
-   npm run prisma:generate
-   npm run prisma:migrate
-   npm run db:seed
-   npm run dev
-   ```
-4. Demo users: `patient@demo.test` / `Passw0rd!` and `doctor@demo.test` / `Passw0rd!`.
-5. APIs:
-   - `GET /api/doctors?q=Cardiology&city=Berlin`
-   - `GET /api/doctors/:id/availability`
-   - `POST /api/appointments` with `{ doctorId, startTime, endTime }` (requires login).
+Reliable UI interaction flow
+
+Example API test script (for conflict prevention):
+```bash
+curl -X POST http://localhost:3000/api/appointments \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <token>" \
+  -d '{"doctorId":"D1","start":"2025-01-15T10:00:00Z","end":"2025-01-15T10:30:00Z"}'
+  ```
+Expected response: 200 OK if no conflict, or 409 Conflict if slot already taken.
+📌 Roadmap
+
+Planned improvements for future releases:
+
+Email or SMS appointment notifications
+
+Doctor acceptance or rejection workflow
+
+Calendar export (ICS, Google Calendar integration)
+
+Extended accessibility (WCAG standards)
+
+Load testing and performance monitoring
+
+👨‍💻 Author
+
+Developed by: Muhammad Shahrukh Nasir
+Location: Germany
+
 
